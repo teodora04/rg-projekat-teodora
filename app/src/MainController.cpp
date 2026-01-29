@@ -40,6 +40,7 @@ void MainController::draw() {
     draw_patrick();
     draw_gary();
     draw_jellyfish();
+    draw_skybox();
 }
 
 void MainController::end_draw() {
@@ -157,6 +158,12 @@ void MainController::draw_jellyfish() {
     model = glm::scale(model, glm::vec3(0.05f));
     shader->set_mat4("model", model);
     jellyfish->draw(shader);
+}
+
+void MainController::draw_skybox() {
+    auto shader = engine::core::Controller::get<engine::resources::ResourcesController>()->shader("skybox");
+    auto skybox_bb = engine::core::Controller::get<engine::resources::ResourcesController>()->skybox("skybox");
+    engine::core::Controller::get<engine::graphics::GraphicsController>()->draw_skybox(shader, skybox_bb);
 }
 
 void MainController::update_camera() {

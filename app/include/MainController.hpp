@@ -40,6 +40,8 @@ private:
 
     void draw_jellyfish();
 
+    void draw_skybox();
+
     void update() override;
 
     void update_camera();
