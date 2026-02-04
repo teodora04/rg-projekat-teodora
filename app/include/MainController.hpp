@@ -15,6 +15,9 @@ public:
     void on_key(engine::platform::Key key) override;
 
     void on_mouse_move(engine::platform::MousePosition position) override;
+
+    void on_scroll(float xoffset, float yoffset);
+
 };
 
 class MainController final : public engine::core::Controller {
@@ -40,6 +43,8 @@ private:
 
     void draw_jellyfish();
 
+    void draw_bb();
+
     void draw_skybox();
 
     void update() override;
@@ -50,9 +55,7 @@ private:
 
     void draw() override;
 
-    void end_draw() override;
-
-    float m_plant_scale{1.0f};
+    void end_draw() override;;
 
 };
 }// app
