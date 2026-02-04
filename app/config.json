@@ -28,6 +28,10 @@
       "jellyfish": {
         "path": "jellyfish/jellyfish.obj",
         "flip_uvs": true
+      },
+      "bb": {
+        "path": "bb/Krokotopia Island.obj",
+        "flip_uvs": true
       }
     }
   },
