@@ -16,7 +16,7 @@ uniform mat4 projection;
 void main()
 {
     FragPos = vec3(model * vec4(aPos, 1.0));
-    Normal = aNormal;
+    Normal = mat3(transpose(inverse(model))) * aNormal;
     TexCoords = aTexCoords;
     gl_Position = projection * view * vec4(FragPos, 1.0);
 }
@@ -30,6 +30,27 @@ in vec2 TexCoords;
 
 uniform sampler2D texture_diffuse1;
 
+in vec3 Normal;
+in vec3 FragPos;
+uniform vec3 lightDir;
+uniform vec3 viewPos;
+uniform vec3 lightColor;
+
 void main() {
-    FragColor = vec4(texture(texture_diffuse1, TexCoords).rgb, 1.0);
+    float ambientStrength = 0.60;
+    vec3 ambient = ambientStrength * lightColor;
+
+    vec3 norm = normalize(Normal);
+    vec3 lightDirNorm = normalize(-lightDir);
+    float diff = max(dot(norm, lightDirNorm), 0.0);
+    vec3 diffuse = diff * lightColor;
+
+    float specularStrength = 0.05;
+    vec3 viewDir = normalize(viewPos - FragPos);
+    vec3 reflectDir = reflect(-lightDirNorm, norm);
+    float spec = pow(max(dot(viewDir, reflectDir), 0.0), 64);
+    vec3 specular = specularStrength * spec * lightColor;
+
+    vec3 result = (ambient + diffuse + specular) * texture(texture_diffuse1, TexCoords).rgb;
+    FragColor = vec4(result, 1.0);
 }
