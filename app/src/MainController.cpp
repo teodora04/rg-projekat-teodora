@@ -8,8 +8,6 @@
 #include <memory>
 #include <spdlog/spdlog.h>
 
-static bool rotating = false;
-
 namespace app {
 
 void MainPlatformEventObserver::on_key(engine::platform::Key key) { spdlog::info("Keyboard event: key={}, state={}", key.name(), key.state_str()); }
@@ -48,9 +46,24 @@ void MainController::draw() {
     engine::resources::Shader *shader = resources->shader("basic");
 
     shader->use();
-    shader->set_vec3("lightPos", glm::vec3(0.0f, 6.0f, 5.0f));
+    shader->set_vec3("viewPos", graphics->camera()->Position);
     shader->set_vec3("lightColor", glm::vec3(1.0f, 0.95f, 0.85f));
     shader->set_vec3("lightDir", glm::vec3(-0.2f, -1.0f, -0.3f));
+
+    shader->set_vec3("spotLightPos[0]", glm::vec3(2.0f, 20.0f, -6.0f));
+    shader->set_vec3("spotLightDir[0]", glm::vec3(0.0f, -1.0f, 0.0f));
+    shader->set_vec3("spotLightColor[0]", glm::vec3(0.2f, 0.2f, 0.10f));
+
+    shader->set_vec3("spotLightPos[1]", glm::vec3(-1.0f, 20.0f, -6.0f));
+    shader->set_vec3("spotLightDir[1]", glm::vec3(0.0f, -1.0f, 0.0f));
+    shader->set_vec3("spotLightColor[1]", glm::vec3(0.2f, 0.2f, 0.10f));
+
+    shader->set_vec3("spotLightPos[2]", glm::vec3(-4.0f, 20.0f, -6.0f));
+    shader->set_vec3("spotLightDir[2]", glm::vec3(0.0f, -1.0f, 0.0f));
+    shader->set_vec3("spotLightColor[2]", glm::vec3(0.2f, 0.2f, 0.10f));
+
+    shader->set_float("spotLightCutOff", glm::cos(glm::radians(4.0f)));
+    shader->set_float("spotLightOuterCutOff", glm::cos(glm::radians(10.0f)));
 
     draw_spongebob();
     draw_spongebobHouse();

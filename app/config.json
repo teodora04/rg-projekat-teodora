@@ -32,6 +32,14 @@
       "bb": {
         "path": "bb/Krokotopia Island.obj",
         "flip_uvs": true
+      },
+      "squidward": {
+        "path": "squidward/Mesh_0037.rip.obj",
+        "flip_uvs": true
+      },
+      "krustyKrab": {
+        "path": "krustyKrab/KrustyKrab.obj",
+        "flip_uvs": true
       }
     }
   },

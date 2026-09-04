@@ -16,8 +16,6 @@ public:
 
     void on_mouse_move(engine::platform::MousePosition position) override;
 
-    void on_scroll(float xoffset, float yoffset);
-
 };
 
 class MainController final : public engine::core::Controller {
@@ -55,7 +53,9 @@ private:
 
     void draw() override;
 
-    void end_draw() override;;
+    void end_draw() override;
+
+    void draw_sqidward();
 
 };
 }// app

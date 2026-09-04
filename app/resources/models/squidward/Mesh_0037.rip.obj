@@ -1,4 +1,7 @@
 # Mesh "Mesh_0037.rip" exported with Unity Assets Bundle Extractor; 2032 vertices, 7548 indices, 384 bits per vertex
+mtllib Mesh_0037.rip.mtl
+usemtl material_1
+
 g Mesh_0037.rip
 # SubMesh 0
 # Vertices
