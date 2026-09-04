@@ -26,7 +26,7 @@ void MainController::initialize() {
     auto camera = graphics->camera();
 
 
-    camera->Position -= glm::vec3(1.0f, -11.0f, -6.0f);
+    camera->Position -= glm::vec3(1.0f, -11.0f, -3.5f);
 }
 
 bool MainController::loop() {
@@ -47,23 +47,23 @@ void MainController::draw() {
 
     shader->use();
     shader->set_vec3("viewPos", graphics->camera()->Position);
-    shader->set_vec3("lightColor", glm::vec3(1.0f, 0.95f, 0.85f));
+    shader->set_vec3("lightColor", glm::vec3(1.0f, 0.90f, 0.70f));
     shader->set_vec3("lightDir", glm::vec3(-0.2f, -1.0f, -0.3f));
 
     shader->set_vec3("spotLightPos[0]", glm::vec3(2.0f, 20.0f, -6.0f));
     shader->set_vec3("spotLightDir[0]", glm::vec3(0.0f, -1.0f, 0.0f));
-    shader->set_vec3("spotLightColor[0]", glm::vec3(0.2f, 0.2f, 0.10f));
+    shader->set_vec3("spotLightColor[0]", glm::vec3(0.8f, 0.8f, 0.40f));
 
     shader->set_vec3("spotLightPos[1]", glm::vec3(-1.0f, 20.0f, -6.0f));
     shader->set_vec3("spotLightDir[1]", glm::vec3(0.0f, -1.0f, 0.0f));
-    shader->set_vec3("spotLightColor[1]", glm::vec3(0.2f, 0.2f, 0.10f));
+    shader->set_vec3("spotLightColor[1]", glm::vec3(0.8f, 0.8f, 0.40f));
 
     shader->set_vec3("spotLightPos[2]", glm::vec3(-4.0f, 20.0f, -6.0f));
     shader->set_vec3("spotLightDir[2]", glm::vec3(0.0f, -1.0f, 0.0f));
-    shader->set_vec3("spotLightColor[2]", glm::vec3(0.2f, 0.2f, 0.10f));
+    shader->set_vec3("spotLightColor[2]", glm::vec3(0.8f, 0.8f, 0.40f));
 
-    shader->set_float("spotLightCutOff", glm::cos(glm::radians(4.0f)));
-    shader->set_float("spotLightOuterCutOff", glm::cos(glm::radians(10.0f)));
+    shader->set_float("spotLightCutOff", glm::cos(glm::radians(1.0f)));
+    shader->set_float("spotLightOuterCutOff", glm::cos(glm::radians(8.0f)));
 
     draw_spongebob();
     draw_spongebobHouse();
