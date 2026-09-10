@@ -4,6 +4,7 @@
 #include <string_view>
 #include <engine/core/Controller.hpp>
 #include <engine/platform/PlatformEventObserver.hpp>
+#include <glm/glm.hpp>
 
 #ifndef MATF_RG_PROJECT_MAINCONTROLLER_HPP
 #define MATF_RG_PROJECT_MAINCONTROLLER_HPP
@@ -23,6 +24,12 @@ class MainController final : public engine::core::Controller {
 
 public:
     std::string_view name() const override { return "app::MainController"; }
+
+    glm::vec3 spotLightColor[3]{
+            {0.8f, 0.8f, 0.40f},
+            {0.8f, 0.8f, 0.40f},
+            {0.8f, 0.8f, 0.40f}
+    };
 
 private:
     bool loop() override;

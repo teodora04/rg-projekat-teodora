@@ -8,7 +8,6 @@
 #include <engine/core/App.hpp>
 
 namespace app {
-
 class MyApp final : public engine::core::App {
     void app_setup() override;
 };
