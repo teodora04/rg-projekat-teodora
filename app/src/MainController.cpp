@@ -35,7 +35,29 @@ bool MainController::loop() {
     return true;
 }
 
-void MainController::update() { update_camera(); }
+void MainController::update() {
+    update_camera();
+
+    auto platform = engine::core::Controller::get<engine::platform::PlatformController>();
+    float dt = platform->dt();
+
+    //Pokretanje na SPACE
+    if (platform->key(engine::platform::KeyId::KEY_SPACE).state() == engine::platform::Key::State::JustPressed && !isSequenceActive) {
+        isSequenceActive = true;
+        sequenceTimer = 0.0f;
+    }
+
+    if (isSequenceActive) {
+        sequenceTimer += dt;
+
+        if (sequenceTimer >= 1.0f && sequenceTimer - dt < 1.0f) { areSpotlightsOn = !areSpotlightsOn; }
+
+        if (sequenceTimer >= 3.0f) {
+            extraJellyfishPositions.push_back(getRandomPosition());
+            isSequenceActive = false;
+        }
+    }
+}
 
 void MainController::begin_draw() { engine::graphics::OpenGL::clear_buffers(); }
 
@@ -62,7 +84,8 @@ void MainController::draw() {
         std::string dirName = "spotLightDir[" + std::to_string(i) + "]";
 
         shader->set_vec3(posName, spotPositions[i]);
-        shader->set_vec3(colName, spotLightColor[i]);
+        glm::vec3 finalColor = areSpotlightsOn ? spotLightColor[i] : glm::vec3(0.0f);
+        shader->set_vec3(colName, finalColor);
         shader->set_vec3(dirName, glm::vec3(0.0f, -1.0f, 0.0f));
     }
 
@@ -212,6 +235,14 @@ void MainController::draw_jellyfish() {
     model = glm::scale(model, glm::vec3(0.05f));
     shader->set_mat4("model", model);
     jellyfish->draw(shader);
+
+    for (const auto &pos: extraJellyfishPositions) {
+        glm::mat4 extraModel = glm::mat4(1.0f);
+        extraModel = glm::translate(extraModel, pos);
+        extraModel = glm::scale(extraModel, glm::vec3(0.05f));
+        shader->set_mat4("model", extraModel);
+        jellyfish->draw(shader);
+    }
 }
 
 void MainController::draw_bb() {
@@ -267,5 +298,16 @@ void MainController::update_camera() {
     // Rotacija – levi klik + pomeranje
     if (platform->key(engine::platform::KeyId::MOUSE_BUTTON_LEFT).state() ==
         engine::platform::Key::State::Pressed) { camera->rotate_camera(mouse.dx, mouse.dy); }
+}
+
+glm::vec3 MainController::getRandomPosition() {
+    static std::random_device rd;
+    static std::mt19937 gen(rd());
+
+    std::uniform_real_distribution<float> disX(-4.0f, 2.0f);
+    std::uniform_real_distribution<float> disY(8.8f, 12.0f);
+    std::uniform_real_distribution<float> disZ(-7.0f, -3.0f);
+
+    return glm::vec3(disX(gen), disY(gen), disZ(gen));
 }
 }// engine::test::app

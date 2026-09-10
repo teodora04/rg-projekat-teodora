@@ -5,6 +5,8 @@
 #include <engine/core/Controller.hpp>
 #include <engine/platform/PlatformEventObserver.hpp>
 #include <glm/glm.hpp>
+#include <vector>
+#include <random>
 
 #ifndef MATF_RG_PROJECT_MAINCONTROLLER_HPP
 #define MATF_RG_PROJECT_MAINCONTROLLER_HPP
@@ -64,6 +66,13 @@ private:
 
     void draw_sqidward();
 
+    bool isSequenceActive = false;
+    float sequenceTimer = 0.0f;
+    bool areSpotlightsOn = true;
+
+    std::vector<glm::vec3> extraJellyfishPositions;
+
+    glm::vec3 getRandomPosition();
 };
 }// app
 
