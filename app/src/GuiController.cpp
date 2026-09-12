@@ -2,7 +2,7 @@
 // Created by teodora on 1/18/26.
 //
 
-#include "../include/GuiController.hpp"
+#include <GuiController.hpp>
 
 #include <imgui.h>
 #include <engine/graphics/GraphicsController.hpp>
@@ -34,7 +34,7 @@ void GUIController::draw() {
 
         for (int i = 0; i < 3; i++) {
             std::string label = "Spotlight " + std::to_string(i + 1);
-            ImGui::ColorEdit3(label.c_str(), glm::value_ptr(main_controller->spotLightColor[i]));
+            ImGui::ColorEdit3(label.c_str(), glm::value_ptr(main_controller->spot_light_color[i]));
         }
 
         ImGui::End();

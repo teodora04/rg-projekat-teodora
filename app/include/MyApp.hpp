@@ -11,6 +11,6 @@ namespace app {
 class MyApp final : public engine::core::App {
     void app_setup() override;
 };
-}// app
+}// namespace app
 
-#endif //MATF_RG_PROJECT_MYAPP_HPP
+#endif//MATF_RG_PROJECT_MYAPP_HPP

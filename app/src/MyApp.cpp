@@ -3,9 +3,9 @@
 //
 
 #include <GuiController.hpp>
-#include <memory>
 #include <MainController.hpp>
 #include <MyApp.hpp>
+#include <memory>
 #include <spdlog/spdlog.h>
 
 namespace app {
@@ -16,5 +16,4 @@ void MyApp::app_setup() {
     main_controller->after(engine::core::Controller::get<engine::core::EngineControllersEnd>());
     main_controller->before(gui_controller);
 }
-}// app
-
+}// namespace app

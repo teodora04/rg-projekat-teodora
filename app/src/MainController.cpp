@@ -1,5 +1,4 @@
-#include "../../engine/test/app/include/app/GUIController.hpp"
-
+#include <GuiController.hpp>
 #include <GuiController.hpp>
 #include <MainController.hpp>
 #include <imgui_impl_opengl3_loader.h>
@@ -42,19 +41,19 @@ void MainController::update() {
     float dt = platform->dt();
 
     //Pokretanje na SPACE
-    if (platform->key(engine::platform::KeyId::KEY_SPACE).state() == engine::platform::Key::State::JustPressed && !isSequenceActive) {
-        isSequenceActive = true;
-        sequenceTimer = 0.0f;
+    if (platform->key(engine::platform::KeyId::KEY_SPACE).state() == engine::platform::Key::State::JustPressed && !m_is_sequence_active) {
+        m_is_sequence_active = true;
+        m_sequence_timer = 0.0f;
     }
 
-    if (isSequenceActive) {
-        sequenceTimer += dt;
+    if (m_is_sequence_active) {
+        m_sequence_timer += dt;
 
-        if (sequenceTimer >= 1.0f && sequenceTimer - dt < 1.0f) { areSpotlightsOn = !areSpotlightsOn; }
+        if (m_sequence_timer >= 1.0f && m_sequence_timer - dt < 1.0f) { m_are_spotlights_on = !m_are_spotlights_on; }
 
-        if (sequenceTimer >= 3.0f) {
-            extraJellyfishPositions.push_back(getRandomPosition());
-            isSequenceActive = false;
+        if (m_sequence_timer >= 3.0f) {
+            m_extra_jellyfish_positions.push_back(get_random_position());
+            m_is_sequence_active = false;
         }
     }
 }
@@ -84,7 +83,7 @@ void MainController::draw() {
         std::string dirName = "spotLightDir[" + std::to_string(i) + "]";
 
         shader->set_vec3(posName, spotPositions[i]);
-        glm::vec3 finalColor = areSpotlightsOn ? spotLightColor[i] : glm::vec3(0.0f);
+        glm::vec3 finalColor = m_are_spotlights_on ? spot_light_color[i] : glm::vec3(0.0f);
         shader->set_vec3(colName, finalColor);
         shader->set_vec3(dirName, glm::vec3(0.0f, -1.0f, 0.0f));
     }
@@ -93,9 +92,9 @@ void MainController::draw() {
     shader->set_float("spotLightOuterCutOff", glm::cos(glm::radians(8.0f)));
 
     draw_spongebob();
-    draw_spongebobHouse();
-    draw_patrickHouse();
-    draw_sqidwardHouse();
+    draw_spongebob_house();
+    draw_patrick_house();
+    draw_squidward_house();
     draw_patrick();
     draw_gary();
     draw_jellyfish();
@@ -125,7 +124,7 @@ void MainController::draw_spongebob() {
     spongebob->draw(shader);
 }
 
-void MainController::draw_spongebobHouse() {
+void MainController::draw_spongebob_house() {
     auto resources = engine::core::Controller::get<engine::resources::ResourcesController>();
     auto graphics = engine::core::Controller::get<engine::graphics::GraphicsController>();
     engine::resources::Model *spongebobHouse = resources->model("spongebobHouse");
@@ -141,7 +140,7 @@ void MainController::draw_spongebobHouse() {
     spongebobHouse->draw(shader);
 }
 
-void MainController::draw_patrickHouse() {
+void MainController::draw_patrick_house() {
     auto resources = engine::core::Controller::get<engine::resources::ResourcesController>();
     auto graphics = engine::core::Controller::get<engine::graphics::GraphicsController>();
     engine::resources::Model *patrickHouse = resources->model("patrickHouse");
@@ -157,7 +156,7 @@ void MainController::draw_patrickHouse() {
     patrickHouse->draw(shader);
 }
 
-void MainController::draw_sqidwardHouse() {
+void MainController::draw_squidward_house() {
     auto resources = engine::core::Controller::get<engine::resources::ResourcesController>();
     auto graphics = engine::core::Controller::get<engine::graphics::GraphicsController>();
     engine::resources::Model *squidwardHouse = resources->model("squidwardHouse");
@@ -236,7 +235,7 @@ void MainController::draw_jellyfish() {
     shader->set_mat4("model", model);
     jellyfish->draw(shader);
 
-    for (const auto &pos: extraJellyfishPositions) {
+    for (const auto &pos: m_extra_jellyfish_positions) {
         glm::mat4 extraModel = glm::mat4(1.0f);
         extraModel = glm::translate(extraModel, pos);
         extraModel = glm::scale(extraModel, glm::vec3(0.05f));
@@ -300,7 +299,7 @@ void MainController::update_camera() {
         engine::platform::Key::State::Pressed) { camera->rotate_camera(mouse.dx, mouse.dy); }
 }
 
-glm::vec3 MainController::getRandomPosition() {
+glm::vec3 MainController::get_random_position() {
     static std::random_device rd;
     static std::mt19937 gen(rd());
 

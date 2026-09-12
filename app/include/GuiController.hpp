@@ -18,6 +18,6 @@ private:
 
     void draw() override;
 };
-}// app
+}// namespace app
 
-#endif //MATF_RG_PROJECT_GUICONTROLLER_HPP
+#endif//MATF_RG_PROJECT_GUICONTROLLER_HPP
