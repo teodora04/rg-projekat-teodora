@@ -1,6 +1,46 @@
 {
   "resources": {
     "models": {
+      "spongebob": {
+        "path": "spongebob/SpongeBob.obj",
+        "flip_uvs": true
+      },
+      "spongebobHouse": {
+        "path": "spongebobHouse/MSH_SpongeBobHouse.obj",
+        "flip_uvs": true
+      },
+      "patrickHouse": {
+        "path": "patrickHouse/MSH_PatrickHouse.obj",
+        "flip_uvs": true
+      },
+      "squidwardHouse": {
+        "path": "squidwardHouse/MSH_SquidwardHouse.obj",
+        "flip_uvs": true
+      },
+      "patrick": {
+        "path": "patrick/patrick.obj",
+        "flip_uvs": true
+      },
+      "gary": {
+        "path": "gary/Gary.obj",
+        "flip_uvs": true
+      },
+      "jellyfish": {
+        "path": "jellyfish/jellyfish.obj",
+        "flip_uvs": true
+      },
+      "bb": {
+        "path": "bb/Krokotopia Island.obj",
+        "flip_uvs": true
+      },
+      "squidward": {
+        "path": "squidward/Mesh_0037.rip.obj",
+        "flip_uvs": true
+      },
+      "krustyKrab": {
+        "path": "krustyKrab/KrustyKrab.obj",
+        "flip_uvs": true
+      }
     }
   },
   "window": {

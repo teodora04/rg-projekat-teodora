@@ -1,0 +1,20 @@
+# Material file for MSH_SpongeBobHouse.obj
+
+newmtl MAT_Spongebob_house
+	Ns 200
+	d 1
+	illum 2
+	Kd 1.0 1.0 1.0
+	Ks 1.0 1.0 1.0
+	Ka 1.0 1.0 1.0
+	map_Kd TEX_bobHouseN3DS.png
+
+newmtl MAT_Squidward_house
+	Ns 200
+	d 1
+	illum 2
+	Kd 1.0 1.0 1.0
+	Ks 1.0 1.0 1.0
+	Ka 1.0 1.0 1.0
+	map_Kd TEX_SquidwardHouse.png
+
